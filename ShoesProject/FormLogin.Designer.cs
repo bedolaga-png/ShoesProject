@@ -60,6 +60,7 @@
             btnLogin.TabIndex = 1;
             btnLogin.Text = "Войти";
             btnLogin.UseVisualStyleBackColor = true;
+            btnLogin.Click += BtnLogin_Click;
             // 
             // btnGuest
             // 
@@ -69,6 +70,7 @@
             btnGuest.TabIndex = 2;
             btnGuest.Text = "Войти как гость";
             btnGuest.UseVisualStyleBackColor = true;
+            btnGuest.Click += BtnGuest_Click;
             // 
             // txtPassword
             // 
