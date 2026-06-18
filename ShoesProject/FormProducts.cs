@@ -64,13 +64,13 @@ namespace ShoesProject
             {
                 using (var db = new ShopDpContext())
                 {
-                var products = db.Products
-                     .Include(i => i.Category)
-                     .Include(i => i.Manufacturer)
-                     .Include(i => i.Supplier)
-                     .Include(i => i.Measure)
-                     .Include(i => i.ProductType)
-                     .ToList();
+                    var products = db.Products
+                        .Include(i => i.Category)
+                        .Include(i => i.Manufacturer)
+                        .Include(i => i.Supplier)
+                        .Include(i => i.Measure)
+                        .Include(i => i.ProductType)
+                        .ToList();
 
                     dgvProducts.SuspendLayout();
                     dgvProducts.Rows.Clear();
@@ -126,6 +126,13 @@ namespace ShoesProject
 
         private void ApplyRowStyles(DataGridViewRow row, object product)
         {
+        }
+
+        private void btnMyOrders_Click(object sender, EventArgs e)
+        {
+            FormOrders ordersForm = new FormOrders(this.CurrentUser, this);
+            this.Hide();
+            ordersForm.Show();
         }
 
         private void btnLogout_Click_1(object sender, EventArgs e)

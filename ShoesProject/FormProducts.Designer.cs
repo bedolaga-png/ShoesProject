@@ -1,6 +1,4 @@
-﻿using System.Drawing.Printing;
-using System.Xml.Linq;
-using static System.Net.Mime.MediaTypeNames;
+﻿using System.Windows.Forms;
 
 namespace ShoesProject
 {
@@ -24,6 +22,7 @@ namespace ShoesProject
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             panelTop = new Panel();
             lblUserName = new Label();
+            btnMyOrders = new Button();
             btnLogout = new Button();
             dgvProducts = new DataGridView();
             panelTop.SuspendLayout();
@@ -33,31 +32,43 @@ namespace ShoesProject
             // panelTop
             // 
             panelTop.Controls.Add(lblUserName);
+            panelTop.Controls.Add(btnMyOrders);
             panelTop.Controls.Add(btnLogout);
             panelTop.Dock = DockStyle.Top;
             panelTop.Location = new Point(10, 10);
             panelTop.Name = "panelTop";
             panelTop.Padding = new Padding(0, 0, 0, 10);
-            panelTop.Size = new Size(964, 50);
+            panelTop.Size = new Size(964, 40);
             panelTop.TabIndex = 0;
             // 
             // lblUserName
             // 
             lblUserName.AutoSize = true;
-            lblUserName.Dock = DockStyle.Right;
-            lblUserName.Location = new Point(769, 0);
+            lblUserName.Dock = DockStyle.Left;
+            lblUserName.Location = new Point(0, 0);
             lblUserName.Name = "lblUserName";
             lblUserName.Size = new Size(45, 19);
             lblUserName.TabIndex = 3;
             lblUserName.Text = "label1";
-            lblUserName.TextAlign = ContentAlignment.MiddleRight;
+            lblUserName.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // btnMyOrders
+            // 
+            btnMyOrders.Dock = DockStyle.Right;
+            btnMyOrders.Location = new Point(664, 0);
+            btnMyOrders.Name = "btnMyOrders";
+            btnMyOrders.Size = new Size(150, 30);
+            btnMyOrders.TabIndex = 4;
+            btnMyOrders.Text = "Мои заказы";
+            btnMyOrders.UseVisualStyleBackColor = true;
+            btnMyOrders.Click += btnMyOrders_Click;
             // 
             // btnLogout
             // 
             btnLogout.Dock = DockStyle.Right;
             btnLogout.Location = new Point(814, 0);
             btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(150, 40);
+            btnLogout.Size = new Size(150, 30);
             btnLogout.TabIndex = 2;
             btnLogout.Text = "Выйти";
             btnLogout.UseVisualStyleBackColor = true;
@@ -67,26 +78,25 @@ namespace ShoesProject
             // 
             dgvProducts.AllowUserToAddRows = false;
             dgvProducts.AllowUserToDeleteRows = false;
-            dgvProducts.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             dgvProducts.BackgroundColor = SystemColors.Control;
             dgvProducts.BorderStyle = BorderStyle.None;
             dgvProducts.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle1.BackColor = SystemColors.Window;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 9F);
+            dataGridViewCellStyle1.Font = new Font("Times New Roman", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
             dataGridViewCellStyle1.ForeColor = SystemColors.ControlText;
             dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvProducts.DefaultCellStyle = dataGridViewCellStyle1;
             dgvProducts.Dock = DockStyle.Fill;
-            dgvProducts.Location = new Point(10, 60);
+            dgvProducts.Location = new Point(10, 50);
             dgvProducts.MultiSelect = false;
             dgvProducts.Name = "dgvProducts";
             dgvProducts.ReadOnly = true;
             dgvProducts.RowHeadersVisible = false;
             dgvProducts.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvProducts.Size = new Size(964, 591);
+            dgvProducts.Size = new Size(964, 601);
             dgvProducts.TabIndex = 1;
             // 
             // FormProducts
@@ -96,7 +106,7 @@ namespace ShoesProject
             ClientSize = new Size(984, 661);
             Controls.Add(dgvProducts);
             Controls.Add(panelTop);
-            Font = new System.Drawing.Font("Times New Roman", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            Font = new Font("Times New Roman", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
             Margin = new Padding(4);
             Name = "FormProducts";
             Padding = new Padding(10);
@@ -113,6 +123,7 @@ namespace ShoesProject
         private Panel panelTop;
         private DataGridView dgvProducts;
         private Button btnLogout;
+        private Button btnMyOrders;
         private Label lblUserName;
     }
 }
