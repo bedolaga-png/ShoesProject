@@ -1,17 +1,26 @@
+using System;
+using System.Windows.Forms;
+
 namespace ShoesProject
 {
     internal static class Program
     {
-        /// <summary>
-        ///  The main entry point for the application.
-        /// </summary>
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
-            ApplicationConfiguration.Initialize();
-            Application.Run(new FormLogin());
+            // Заменяем ApplicationConfiguration на стандартную инициализацию:
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+
+            using (FormLogin formLogin = new FormLogin())
+            {
+                if (formLogin.ShowDialog() != DialogResult.OK)
+                {
+                    return;
+                }
+
+                Application.Run(new FormProducts(formLogin.CurrentUser, formLogin.IsGuest, null));
+            }
         }
     }
 }

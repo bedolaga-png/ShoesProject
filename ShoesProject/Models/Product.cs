@@ -38,3 +38,4 @@ public partial class Product
 
     public virtual ICollection<ProductsOrder> ProductsOrders { get; set; } = new List<ProductsOrder>();
 }
+ 

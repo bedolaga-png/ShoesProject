@@ -3,6 +3,8 @@ using Shoes_project.Models;
 using ShoesProject.Models;
 using ShoesProject.Properties;
 using System;
+using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -46,7 +48,14 @@ namespace ShoesProject
 
             this.menu = mainMenu;
 
+            dgvProducts.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
+            dgvProducts.RowTemplate.Height = 150;
+
             LoadProducts();
+        }
+
+        public FormProducts(User currentUser, bool isGuest) : this(currentUser, isGuest, null)
+        {
         }
 
         private void LoadProducts()
@@ -55,13 +64,13 @@ namespace ShoesProject
             {
                 using (var db = new ShopDpContext())
                 {
-                    var products = db.Products
-                        .Include(i => i.Category)
-                        .Include(i => i.Manufacturer)
-                        .Include(i => i.Supplier)
-                        .Include(i => i.Measure)
-                        .Include(i => i.ProductType)
-                        .ToList();
+                var products = db.Products
+                     .Include(i => i.Category)
+                     .Include(i => i.Manufacturer)
+                     .Include(i => i.Supplier)
+                     .Include(i => i.Measure)
+                     .Include(i => i.ProductType)
+                     .ToList();
 
                     dgvProducts.SuspendLayout();
                     dgvProducts.Rows.Clear();
@@ -80,7 +89,6 @@ namespace ShoesProject
                     }
 
                     dgvProducts.ResumeLayout();
-                    dgvProducts.AutoResizeRows(DataGridViewAutoSizeRowsMode.AllCells);
                 }
             }
             catch (Exception ex)
@@ -89,14 +97,31 @@ namespace ShoesProject
             }
         }
 
-        private object LoadProductImage(string photoUrl)
+        private Image LoadProductImage(string photoUrl)
         {
-            return null;
+            try
+            {
+                string imagePath = Path.Combine(Application.StartupPath, "Images", photoUrl ?? "");
+
+                if (!string.IsNullOrEmpty(photoUrl) && File.Exists(imagePath))
+                {
+                    return Image.FromFile(imagePath);
+                }
+            }
+            catch
+            {
+            }
+
+            return new Bitmap(1, 1);
         }
 
-        private string FormatProductInfo(object product)
+        private string FormatProductInfo(ShoesProject.Models.Product product)
         {
-            return "Информация о товаре";
+            if (product == null) return "";
+
+            return $"Артикул: {product.Art}\n" +
+                   $"Описание: {product.Description}\n" +
+                   $"Цена: {product.Price} Р";
         }
 
         private void ApplyRowStyles(DataGridViewRow row, object product)
